@@ -1,0 +1,31 @@
+Date,Invoice No,Customer Name,Product,Quantity,Rate,Amount,GST,Status
+01-01-2025,INV-001,Sharma Traders,Laptop,2,45000,90000,16200,Paid
+05-01-2025,INV-002,Gupta & Sons,Office Chair,10,3500,35000,6300,Paid
+10-01-2025,INV-003,Mehta Enterprises,Printer,1,18000,18000,3240,Unpaid
+15-01-2025,INV-004,Patel Industries,Laptop,3,45000,135000,24300,Paid
+18-01-2025,INV-005,Kapoor Retail,Keyboard,20,1200,24000,4320,Unpaid
+22-01-2025,INV-006,Sharma Traders,Monitor,5,12000,60000,10800,Paid
+25-01-2025,INV-007,Singh Distributors,Laptop,1,45000,45000,8100,Paid
+28-01-2025,INV-008,Reddy & Co,Desk,8,5500,44000,7920,Unpaid
+01-02-2025,INV-009,Gupta & Sons,Laptop,2,45000,90000,16200,Paid
+04-02-2025,INV-010,Mehta Enterprises,Monitor,3,12000,36000,6480,Paid
+08-02-2025,INV-011,Joshi Traders,Printer,2,18000,36000,6480,Unpaid
+12-02-2025,INV-012,Kapoor Retail,Office Chair,15,3500,52500,9450,Paid
+15-02-2025,INV-013,Patel Industries,Keyboard,30,1200,36000,6480,Paid
+19-02-2025,INV-014,Verma Wholesale,Laptop,4,45000,180000,32400,Paid
+22-02-2025,INV-015,Sharma Traders,Printer,1,18000,18000,3240,Unpaid
+25-02-2025,INV-016,Singh Distributors,Desk,5,5500,27500,4950,Paid
+01-03-2025,INV-017,Reddy & Co,Monitor,4,12000,48000,8640,Paid
+05-03-2025,INV-018,Gupta & Sons,Laptop,3,45000,135000,24300,Paid
+10-03-2025,INV-019,Joshi Traders,Office Chair,12,3500,42000,7560,Unpaid
+14-03-2025,INV-020,Mehta Enterprises,Keyboard,25,1200,30000,5400,Paid
+18-03-2025,INV-021,Kapoor Retail,Laptop,2,45000,90000,16200,Paid
+22-03-2025,INV-022,Verma Wholesale,Monitor,6,12000,72000,12960,Paid
+25-03-2025,INV-023,Patel Industries,Printer,3,18000,54000,9720,Unpaid
+28-03-2025,INV-024,Sharma Traders,Desk,10,5500,55000,9900,Paid
+01-04-2025,INV-025,Singh Distributors,Laptop,2,47000,94000,16920,Paid
+05-04-2025,INV-026,Gupta & Sons,Keyboard,50,1200,60000,10800,Paid
+09-04-2025,INV-027,Reddy & Co,Office Chair,8,3500,28000,5040,Unpaid
+14-04-2025,INV-028,Joshi Traders,Laptop,1,47000,47000,8460,Paid
+18-04-2025,INV-029,Mehta Enterprises,Monitor,5,12000,60000,10800,Paid
+22-04-2025,INV-030,Kapoor Retail,Printer,2,18000,36000,6480,Unpaid

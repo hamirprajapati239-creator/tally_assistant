@@ -1,0 +1,75 @@
+{% extends 'core/base.html' %}
+{% block title %}TallyAI — Dashboard{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h4 class="mb-0 fw-bold">Your Data Files</h4>
+        <small class="text-muted">Upload Tally exports (CSV / Excel) and ask business questions</small>
+    </div>
+    <a href="/upload/" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i> Upload New File</a>
+</div>
+
+{% if not files %}
+<div class="card text-center py-5">
+    <div class="card-body">
+        <i class="bi bi-cloud-upload display-4 text-muted"></i>
+        <h5 class="mt-3 text-muted">No data yet</h5>
+        <p class="text-muted">Upload a CSV or Excel file exported from Tally to get started.</p>
+        <a href="/upload/" class="btn btn-primary mt-2">Upload Your First File</a>
+    </div>
+</div>
+{% else %}
+<div class="row g-3">
+    {% for f in files %}
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-start justify-content-between">
+                    <div>
+                        <h6 class="fw-semibold mb-1">{{ f.name }}</h6>
+                        <small class="text-muted">{{ f.row_count }} rows &nbsp;·&nbsp; {{ f.uploaded_at|date:"d M Y, g:i A" }}</small>
+                    </div>
+                    <i class="bi bi-file-earmark-spreadsheet text-success fs-4"></i>
+                </div>
+                {% if f.columns %}
+                <p class="text-muted small mt-2 mb-3" style="font-size:.78rem">
+                    Columns: {{ f.columns|truncatechars:80 }}
+                </p>
+                {% endif %}
+                <div class="d-flex gap-2 mt-auto">
+                    <a href="{% url 'data_view' f.pk %}" class="btn btn-sm btn-outline-primary">
+                        <i class="bi bi-table me-1"></i>View Data
+                    </a>
+                    <a href="{% url 'ask' f.pk %}" class="btn btn-sm btn-primary">
+                        <i class="bi bi-chat-dots me-1"></i>Ask AI
+                    </a>
+                    <form method="post" action="{% url 'delete_file' f.pk %}" class="ms-auto"
+                          onsubmit="return confirm('Delete this file?')">
+                        {% csrf_token %}
+                        <button class="btn btn-sm btn-outline-danger" type="submit">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<div class="mt-5">
+    <h6 class="text-muted fw-semibold text-uppercase" style="font-size:.78rem; letter-spacing:.05em">Example questions you can ask</h6>
+    <div class="mt-2">
+        <span class="chip">Total sales this quarter</span>
+        <span class="chip">Which customers have unpaid invoices?</span>
+        <span class="chip">Top 10 customers by revenue</span>
+        <span class="chip">Monthly sales trend</span>
+        <span class="chip">GST payable for this quarter</span>
+        <span class="chip">Best selling products</span>
+        <span class="chip">Sales for last month</span>
+        <span class="chip">Outstanding invoices</span>
+    </div>
+</div>
+{% endblock %}

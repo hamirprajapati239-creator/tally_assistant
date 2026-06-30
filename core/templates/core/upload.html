@@ -1,0 +1,53 @@
+{% extends 'core/base.html' %}
+{% block title %}Upload File — TallyAI{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7 col-lg-6">
+        <div class="mb-4">
+            <h4 class="fw-bold mb-1">Upload Data File</h4>
+            <p class="text-muted small">Supports CSV and Excel (.xlsx / .xls) exports from Tally or any accounting software.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-body p-4">
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">File name / label</label>
+                        {{ form.name }}
+                        {% if form.name.errors %}
+                            <div class="text-danger small mt-1">{{ form.name.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Select file</label>
+                        {{ form.file }}
+                        <div class="form-text">Max 10MB. CSV or Excel only.</div>
+                        {% if form.file.errors %}
+                            <div class="text-danger small mt-1">{{ form.file.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary px-4">
+                            <i class="bi bi-upload me-1"></i> Upload
+                        </button>
+                        <a href="/" class="btn btn-outline-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card mt-4 border-0 bg-light">
+            <div class="card-body">
+                <h6 class="fw-semibold mb-2"><i class="bi bi-lightbulb text-warning me-1"></i> Tips</h6>
+                <ul class="small text-muted mb-0 ps-3">
+                    <li>Export sales vouchers from Tally as CSV for best results.</li>
+                    <li>Include columns like Date, Customer, Amount, Status for full AI support.</li>
+                    <li>Column names don't need to match exactly — the AI detects them automatically.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

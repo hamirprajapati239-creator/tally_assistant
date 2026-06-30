@@ -1,0 +1,128 @@
+{% extends 'core/base.html' %}
+{% block title %}Ask AI — {{ data_file.name }}{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <!-- Left: query panel -->
+    <div class="col-lg-8">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <h5 class="fw-bold mb-0">Ask a question</h5>
+                <small class="text-muted">Dataset: <a href="{% url 'data_view' data_file.pk %}">{{ data_file.name }}</a>
+                    &nbsp;·&nbsp; {{ data_file.row_count }} rows</small>
+            </div>
+        </div>
+
+        <form method="post" class="mb-4">
+            {% csrf_token %}
+            <div class="input-group">
+                <input type="text" name="question"
+                       class="form-control form-control-lg"
+                       placeholder="e.g. Show total sales, Top customers, Outstanding invoices…"
+                       value="{{ result.question|default:'' }}"
+                       autocomplete="off" autofocus>
+                <button class="btn btn-primary px-4" type="submit">
+                    <i class="bi bi-send"></i>
+                </button>
+            </div>
+        </form>
+
+        <!-- Suggested questions -->
+        <div class="mb-4">
+            {% for s in suggestions %}
+            <span class="chip" onclick="document.querySelector('[name=question]').value='{{ s }}'; document.querySelector('form').submit();">
+                {{ s }}
+            </span>
+            {% endfor %}
+        </div>
+
+        <!-- Result -->
+        {% if result %}
+        <div class="result-box mb-4">
+            <p class="text-muted small mb-1"><i class="bi bi-question-circle me-1"></i>{{ result.question }}</p>
+            <pre class="fw-semibold mb-0 fs-6 {% if result.error %}text-danger{% endif %}">{{ result.answer }}</pre>
+
+            {% if result.table %}
+            <div class="table-responsive mt-3">
+                <table class="table table-sm table-striped mb-0" style="font-size:.85rem">
+                    <thead class="table-light">
+                        <tr>
+                            {% for key in result.table.0.keys %}
+                            <th>{{ key }}</th>
+                            {% endfor %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in result.table %}
+                        <tr>
+                            {% for val in row.values %}
+                            <td>{{ val }}</td>
+                            {% endfor %}
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% endif %}
+
+            {% if chart_json %}
+            <div class="mt-4" style="max-height: 300px;">
+                <canvas id="resultChart"></canvas>
+            </div>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Right: history -->
+    <div class="col-lg-4">
+        <h6 class="fw-semibold text-muted text-uppercase mb-3" style="font-size:.75rem; letter-spacing:.05em">
+            Recent Questions
+        </h6>
+        {% if recent_queries %}
+            {% for q in recent_queries %}
+            <div class="mb-2 p-2 bg-white border rounded" style="font-size:.84rem; cursor:pointer"
+                 onclick="document.querySelector('[name=question]').value='{{ q.question|escapejs }}'; document.querySelector('form').submit();">
+                <div class="text-dark">{{ q.question }}</div>
+                <div class="text-muted" style="font-size:.76rem">{{ q.asked_at|timesince }} ago</div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p class="text-muted small">No questions asked yet.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{% if chart_json %}
+<script>
+(function() {
+    const data = {{ chart_json|safe }};
+    const ctx = document.getElementById('resultChart').getContext('2d');
+    new Chart(ctx, {
+        type: data.type || 'bar',
+        data: {
+            labels: data.labels,
+            datasets: [{
+                label: 'Value',
+                data: data.values,
+                backgroundColor: 'rgba(13, 110, 253, 0.15)',
+                borderColor: 'rgba(13, 110, 253, 0.8)',
+                borderWidth: 2,
+                fill: data.type === 'line',
+                tension: 0.3,
+                pointRadius: 4,
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true } }
+        }
+    });
+})();
+</script>
+{% endif %}
+{% endblock %}
